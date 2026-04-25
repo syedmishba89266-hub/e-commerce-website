@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nike Pegasus 40 - RapidStep</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="topbar">Free home delivery on orders above ₹699 🚚</div>
+<nav class="navbar-top">
+    <a href="index.html" class="brand">Rapid<span>Step</span></a>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="cart.html"><i class="fa fa-cart-arrow-down"></i> Cart</a>
+        <a href="login.html"><i class="fa fa-user"></i> Login</a>
+    </div>
+</nav>
+
+<div class="container mt-3">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+            <li class="breadcrumb-item"><a href="products.html">Products</a></li>
+            <li class="breadcrumb-item active">Nike Pegasus 40</li>
+        </ol>
+    </nav>
+</div>
+
+<div class="container mt-2 mb-5">
+    <div class="row detail-card g-4">
+        <div class="col-md-6">
+            <div class="detail-img-wrap">
+                <img id="main-img"
+                    src="https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/c7ea96c4-e87d-4baa-88a4-c2a0a1c46a88/pegasus-40-road-running-shoes-zX42Nc.png"
+                    class="img-fluid detail-img" alt="Nike Pegasus 40">
+            </div>
+            <div class="thumb-row mt-3">
+                <img src="https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/c7ea96c4-e87d-4baa-88a4-c2a0a1c46a88/pegasus-40-road-running-shoes-zX42Nc.png" class="thumb-img active-thumb" onclick="changeImg(this)" alt="Blue">
+                <img src="https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/77e1c6a5-e3c1-4e55-b6ee-75d51c7b7d4e/pegasus-40-road-running-shoes-zX42Nc.png" class="thumb-img" onclick="changeImg(this)" alt="Black">
+                <img src="https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/3f23f0aa-ab73-4bf5-aec3-b48f61b3e4f2/pegasus-40-road-running-shoes-zX42Nc.png" class="thumb-img" onclick="changeImg(this)" alt="White">
+            </div>
+        </div>
+
+        <div class="col-md-6 detail-info">
+            <p class="detail-brand">NIKE</p>
+            <h2 class="detail-name">Nike Pegasus 40</h2>
+            <div class="detail-rating">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star-half-stroke"></i>
+                <span class="rating-count ms-1">(189 reviews)</span>
+            </div>
+            <div class="detail-price-wrap">
+                <span class="detail-new-price">₹9,999</span>
+                <span class="detail-old-price">₹12,999</span>
+                <span class="detail-discount-badge">23% OFF</span>
+            </div>
+            <hr>
+            <ul class="detail-features">
+                <li><i class="fa-solid fa-check"></i> React foam cushioning for smooth strides</li>
+                <li><i class="fa-solid fa-check"></i> Engineered mesh upper — breathable & light</li>
+                <li><i class="fa-solid fa-check"></i> Waffle traction outsole for grip</li>
+                <li><i class="fa-solid fa-check"></i> Ideal for road running & training</li>
+            </ul>
+
+            <label class="detail-label">Select Size:</label>
+            <div class="size-btns mb-3">
+                <button class="size-btn" onclick="selectSize(this)">UK 6</button>
+                <button class="size-btn" onclick="selectSize(this)">UK 7</button>
+                <button class="size-btn active-size" onclick="selectSize(this)">UK 8</button>
+                <button class="size-btn" onclick="selectSize(this)">UK 9</button>
+                <button class="size-btn" onclick="selectSize(this)">UK 10</button>
+            </div>
+
+            <label class="detail-label">Quantity:</label>
+            <div class="qty-wrap mb-3">
+                <button class="qty-btn" onclick="changeQty(-1)">−</button>
+                <input type="number" id="qty-input" value="1" min="1" class="qty-input" readonly>
+                <button class="qty-btn" onclick="changeQty(1)">+</button>
+            </div>
+
+            <div class="detail-amount-box">
+                <span>Total Amount:</span>
+                <span class="detail-total" id="total-amount">₹9,999</span>
+            </div>
+
+            <div class="detail-btn-row">
+                <button class="btn-add-cart" onclick="addCart()"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button>
+                <button class="btn-buy-now"><i class="fa-solid fa-bolt"></i> Buy Now</button>
+                <button class="btn-wishlist" onclick="toggleWish(this)"><i class="fa-regular fa-heart"></i></button>
+            </div>
+
+            <div class="delivery-info mt-2">
+                <p><i class="fa-solid fa-truck"></i> Free delivery on orders above ₹699</p>
+                <p><i class="fa-solid fa-rotate-left"></i> 30 Day Easy Returns</p>
+                <p><i class="fa-solid fa-shield-halved"></i> 100% Authentic Product</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="featured-section">
+    <div class="container">
+        <h2 class="featured-title">You May Also Like 🔥</h2>
+        <div class="row align-items-center">
+            <div class="col-md-6 text-center">
+                <img src="https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/skwgyqrbfzhu6fikgntg/air-max-270-shoes-2V5C4p.png" class="img-fluid featured-img" alt="Nike Air Max 270">
+            </div>
+            <div class="col-md-6 featured-info">
+                <p class="featured-brand">NIKE</p>
+                <h3 class="featured-name">Nike Air Max 270</h3>
+                <p class="featured-price">₹8,999</p>
+                <ul class="featured-list">
+                    <li><i class="fa-solid fa-check"></i> Max Air cushioning</li>
+                    <li><i class="fa-solid fa-check"></i> Breathable mesh upper</li>
+                    <li><i class="fa-solid fa-check"></i> Iconic 270° Air unit</li>
+                </ul>
+                <div class="featured-btn-row">
+                    <a href="nike-air-max-270.html" class="btn-buy-now" style="text-decoration:none;display:inline-block;padding:13px 24px;border-radius:10px;">View Product</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>© 2025 RapidStep. All rights reserved.</footer>
+<div class="toast-msg" id="toast"></div>
+
+<script>
+const unitPrice = 9999;
+function changeQty(d) {
+    const inp = document.getElementById('qty-input');
+    let q = parseInt(inp.value) + d;
+    if (q < 1) q = 1;
+    inp.value = q;
+    document.getElementById('total-amount').textContent = '₹' + (unitPrice * q).toLocaleString('en-IN');
+}
+function selectSize(btn) {
+    document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active-size'));
+    btn.classList.add('active-size');
+}
+function changeImg(thumb) {
+    document.getElementById('main-img').src = thumb.src;
+    document.querySelectorAll('.thumb-img').forEach(t => t.classList.remove('active-thumb'));
+    thumb.classList.add('active-thumb');
+}
+function addCart() {
+    const q = document.getElementById('qty-input').value;
+    showToast('🛒 ' + q + ' x Nike Pegasus 40 added to cart!');
+}
+function toggleWish(btn) {
+    btn.classList.toggle('active');
+    const i = btn.querySelector('i');
+    i.className = btn.classList.contains('active') ? 'fa-solid fa-heart' : 'fa-regular fa-heart';
+    showToast(btn.classList.contains('active') ? '❤️ Added to Wishlist' : '🤍 Removed from Wishlist');
+}
+function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

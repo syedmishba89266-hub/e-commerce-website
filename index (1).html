@@ -1,0 +1,523 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>RapidStep Shoe Shop</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* ── FEATURED PRODUCT CARDS ── */
+        .feat-card {
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 6px 28px rgba(0,0,0,0.13);
+            transition: transform 0.28s, box-shadow 0.28s;
+            position: relative;
+        }
+        .feat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 40px rgba(0,0,0,0.18);
+        }
+
+        /* Each card gets its own gradient background */
+        .feat-card.nike-card   { background: linear-gradient(145deg, #ff4500 0%, #c0392b 100%); }
+        .feat-card.adidas-card { background: linear-gradient(145deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%); }
+        .feat-card.puma-card   { background: linear-gradient(145deg, #f9a825 0%, #e65100 100%); }
+        .feat-card.reebok-card { background: linear-gradient(145deg, #1b5e20 0%, #2e7d32 100%); }
+        .feat-card.bata-card   { background: linear-gradient(145deg, #4e342e 0%, #6d4c41 100%); }
+        .feat-card.nb-card     { background: linear-gradient(145deg, #1565c0 0%, #0d47a1 100%); }
+
+        /* Shoe SVG image area */
+        .feat-img-wrap {
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+        .feat-img-wrap img {
+            max-height: 155px;
+            max-width: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 8px 18px rgba(0,0,0,0.35));
+            transition: transform 0.3s;
+        }
+        .feat-card:hover .feat-img-wrap img { transform: scale(1.08) rotate(-3deg); }
+
+        /* Decorative circle behind shoe */
+        .feat-img-wrap::before {
+            content: '';
+            position: absolute;
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Badge on card */
+        .feat-badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: rgba(255,255,255,0.22);
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 20px;
+            letter-spacing: 1px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        /* Wishlist button */
+        .feat-wish {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            backdrop-filter: blur(4px);
+            transition: background 0.2s;
+            font-size: 0.9rem;
+        }
+        .feat-wish:hover { background: rgba(255,255,255,0.4); }
+
+        /* Card body */
+        .feat-body {
+            background: #fff;
+            padding: 16px 18px 18px;
+        }
+        .feat-brand {
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 3px;
+        }
+        .nike-card   .feat-brand { color: #e53935; }
+        .adidas-card .feat-brand { color: #0f3460; }
+        .puma-card   .feat-brand { color: #e65100; }
+        .reebok-card .feat-brand { color: #2e7d32; }
+        .bata-card   .feat-brand { color: #6d4c41; }
+        .nb-card     .feat-brand { color: #1565c0; }
+
+        .feat-name {
+            font-size: 1rem;
+            font-weight: 800;
+            color: #111;
+            margin-bottom: 6px;
+            line-height: 1.3;
+        }
+        .feat-rating {
+            color: #f59e0b;
+            font-size: 0.78rem;
+            margin-bottom: 8px;
+        }
+        .feat-rating span { color: #999; margin-left: 4px; font-size: 0.73rem; }
+        .feat-price-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .feat-price { font-size: 1.15rem; font-weight: 900; color: #111; }
+        .feat-old   { font-size: 0.82rem; text-decoration: line-through; color: #aaa; }
+        .feat-off   {
+            font-size: 0.72rem;
+            background: #fff3e0;
+            color: #e65100;
+            padding: 2px 7px;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+        .feat-features {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 12px;
+        }
+        .feat-features li {
+            font-size: 0.78rem;
+            color: #555;
+            padding: 2px 0;
+        }
+        .feat-features li i { color: #22c55e; margin-right: 5px; font-size: 0.7rem; }
+
+        .feat-btn-row { display: flex; gap: 8px; }
+        .feat-btn-cart {
+            flex: 1;
+            border: none;
+            padding: 9px 0;
+            border-radius: 9px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: #fff;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .feat-btn-cart:hover { opacity: 0.88; }
+        .nike-card   .feat-btn-cart { background: #e53935; }
+        .adidas-card .feat-btn-cart { background: #0f3460; }
+        .puma-card   .feat-btn-cart { background: #e65100; }
+        .reebok-card .feat-btn-cart { background: #2e7d32; }
+        .bata-card   .feat-btn-cart { background: #6d4c41; }
+        .nb-card     .feat-btn-cart { background: #1565c0; }
+
+        .feat-btn-view {
+            flex: 1;
+            border: 2px solid #ddd;
+            padding: 9px 0;
+            border-radius: 9px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: #333;
+            background: none;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .feat-btn-view:hover { background: #111; color: #fff; border-color: #111; }
+
+        /* ── SALE CARDS ── */
+        .sale-card {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: transform 0.25s;
+            display: flex;
+            align-items: center;
+        }
+        .sale-card:hover { transform: translateY(-5px); }
+        .sale-card.sale-adidas { background: linear-gradient(135deg, #1a1a2e, #0f3460); }
+        .sale-card.sale-puma   { background: linear-gradient(135deg, #f9a825, #e65100); }
+
+        .sale-img-side {
+            width: 140px;
+            min-height: 130px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            flex-shrink: 0;
+        }
+        .sale-img-side img {
+            max-width: 110px;
+            filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3));
+        }
+        .sale-info {
+            background: #fff;
+            flex: 1;
+            padding: 16px 18px;
+            min-height: 130px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .sale-info h5 { font-weight: 800; font-size: 1rem; color: #111; margin-bottom: 6px; }
+        .sale-info .sale-prices { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+        .sale-info .old { text-decoration: line-through; color: #aaa; font-size: 0.85rem; }
+        .sale-info .new { color: #e53935; font-weight: 800; font-size: 1.05rem; }
+        .sale-discount-tag {
+            display: inline-block;
+            background: #e53935;
+            color: #fff;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 800;
+        }
+
+        /* ── SECTION HEADING ── */
+        .section-heading {
+            font-weight: 900;
+            font-size: 1.6rem;
+            color: #111;
+            margin-bottom: 6px;
+        }
+        .section-heading span { color: #ff4500; }
+        .section-sub { color: #888; font-size: 0.9rem; margin-bottom: 24px; }
+    </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">🚚 Free home delivery on orders worth ₹699 and above!</div>
+
+<!-- NAVBAR -->
+<nav class="navbar-top">
+    <a class="brand" href="index.html">Rapid<span>Step</span> 👟</a>
+    <div class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="about.html">About</a>
+        <a href="products.html">Products</a>
+        <a href="cart.html"><i class="fa-solid fa-cart-arrow-down"></i> Cart</a>
+        <a href="login.html">Login</a>
+        <a href="signup.html">Signup</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container text-center">
+        <h1>Welcome to RapidStep</h1>
+        <p>Best Shoes Collection</p>
+        <a href="products.html" class="btn btn-primary">View All Products</a>
+    </div>
+</section>
+
+<!-- ✅ FEATURED PRODUCTS (with colorful backgrounds) -->
+<div class="container mt-5 mb-2">
+    <h2 class="section-heading">Featured <span>Products</span></h2>
+    <p class="section-sub">Top picks from the best brands</p>
+
+    <div class="row g-4" id="featuredGrid"></div>
+</div>
+
+<!-- OUR STORY -->
+<section class="container mt-5">
+    <h2>Our Story</h2>
+    <p>
+        RapidStep started with a simple idea — to provide stylish, comfortable, and affordable footwear for everyone.
+        From a small local shop, we have grown into a modern shoe brand offering collections for Men, Women, and Kids.
+        Our mission is to combine fashion with comfort and deliver high-quality shoes at the best prices.
+    </p>
+</section>
+
+<!-- ✅ SALE PRODUCTS (colorful side-image layout) -->
+<section class="container mt-5 mb-5">
+    <h2 class="section-heading">🔥 <span>Sale</span> Products</h2>
+    <p class="section-sub">Limited time deals — grab before gone!</p>
+
+    <div class="row g-4" id="saleGrid"></div>
+</section>
+
+<div class="mt-5"></div>
+
+<script>
+// ── SVG Shoe Generator ──
+function makeShoeSVG(c1, c2, sole, lbl) {
+    const e = s => s.replace(/#/g,'%23');
+    return `data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 150'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='${e(c1)}'/><stop offset='1' stop-color='${e(c2)}'/></linearGradient></defs><rect width='220' height='150' fill='%23ffffff' opacity='0' rx='12'/><ellipse cx='113' cy='128' rx='85' ry='12' fill='${e(sole)}'/><path d='M32 118 Q38 65 88 58 L158 55 Q192 55 195 78 Q197 98 178 108 L52 118 Z' fill='url(%23g)'/><path d='M32 118 Q30 105 38 96 Q55 84 88 82 L88 58 Q55 62 38 80 Z' fill='${e(c2)}'/><path d='M88 58 L105 57 L108 84 L88 82 Z' fill='%23ffffff' opacity='.4'/><line x1='90' y1='65' x2='125' y2='63' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' opacity='.85'/><line x1='91' y1='72' x2='127' y2='70' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' opacity='.85'/><line x1='92' y1='79' x2='128' y2='77' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' opacity='.85'/><path d='M158 55 Q192 55 195 78 L178 108 Q165 98 160 78 Z' fill='${e(c1)}'/><text x='125' y='90' font-family='Arial Black,Arial' font-size='11' fill='%23fff' font-weight='900' opacity='.9'>${lbl}</text><ellipse cx='110' cy='132' rx='78' ry='5' fill='%23000' opacity='.07'/></svg>`;
+}
+
+// Featured products data
+const featured = [
+    {
+        name: "Nike Air Max 270", brand: "NIKE", cardClass: "nike-card",
+        price: 8999, oldPrice: 11999, off: "25% OFF",
+        rating: 4.5, reviews: 312, badge: "BESTSELLER",
+        img: makeShoeSVG('#ff6b35','#e53935','#fff','NIKE'),
+        features: ["Max Air cushioning", "Mesh upper", "Rubber outsole"],
+        link: "product-details.html"
+    },
+    {
+        name: "Adidas Ultraboost", brand: "ADIDAS", cardClass: "adidas-card",
+        price: 11999, oldPrice: 14999, off: "20% OFF",
+        rating: 4.9, reviews: 784, badge: "BESTSELLER",
+        img: makeShoeSVG('#4fc3f7','#0288d1','#e0e0e0','ADIDAS'),
+        features: ["BOOST midsole", "Primeknit+ upper", "Continental sole"],
+        link: "product-details.html"
+    },
+    {
+        name: "Puma RS-X Toys", brand: "PUMA", cardClass: "puma-card",
+        price: 6499, oldPrice: 8499, off: "24% OFF",
+        rating: 4.5, reviews: 199, badge: "NEW",
+        img: makeShoeSVG('#fff176','#fffde7','#333','PUMA'),
+        features: ["RS foam cushioning", "Chunky outsole", "Mesh upper"],
+        link: "product-details.html"
+    },
+    {
+        name: "Reebok Nano X2", brand: "REEBOK", cardClass: "reebok-card",
+        price: 8499, oldPrice: 10999, off: "23% OFF",
+        rating: 4.6, reviews: 189, badge: "NEW",
+        img: makeShoeSVG('#a5d6a7','#66bb6a','#222','REEBOK'),
+        features: ["Flexweave upper", "Floatride Energy foam", "Multi-grip sole"],
+        link: "product-details.html"
+    },
+    {
+        name: "Bata Power Walk", brand: "BATA", cardClass: "bata-card",
+        price: 1999, oldPrice: 2999, off: "33% OFF",
+        rating: 4.0, reviews: 534, badge: "SALE",
+        img: makeShoeSVG('#bcaaa4','#8d6e63','#111','BATA'),
+        features: ["Lightweight sole", "Cushioned insole", "Breathable mesh"],
+        link: "product-details.html"
+    },
+    {
+        name: "NB Fresh Foam 1080", brand: "NEW BALANCE", cardClass: "nb-card",
+        price: 12999, oldPrice: 15999, off: "19% OFF",
+        rating: 4.8, reviews: 223, badge: "NEW",
+        img: makeShoeSVG('#90caf9','#42a5f5','#e0e0e0','NB'),
+        features: ["Fresh Foam X midsole", "Hypoknit upper", "Ndurance outsole"],
+        link: "product-details.html"
+    }
+];
+
+// Sale products data
+const sales = [
+    {
+        name: "Adidas Ultraboost Run", cardClass: "sale-adidas",
+        oldPrice: 14999, newPrice: 10499, off: "30% OFF",
+        img: makeShoeSVG('#4fc3f7','#0288d1','#e0e0e0','ADIDAS'),
+        desc: "BOOST midsole · Primeknit+ · Continental sole"
+    },
+    {
+        name: "Puma Velocity Nitro", cardClass: "sale-puma",
+        oldPrice: 9999, newPrice: 7499, off: "25% OFF",
+        img: makeShoeSVG('#fff176','#fffde7','#222','PUMA'),
+        desc: "NITRO foam · Engineered mesh · PUMAGRIP sole"
+    },
+    {
+        name: "Nike Air Force 1", cardClass: "sale-adidas",
+        oldPrice: 9499, newPrice: 6999, off: "26% OFF",
+        img: makeShoeSVG('#ff6b35','#e53935','#fff','NIKE'),
+        desc: "Leather upper · Foam midsole · Classic heritage"
+    },
+    {
+        name: "Reebok Classic Leather", cardClass: "sale-puma",
+        oldPrice: 6499, newPrice: 4799, off: "26% OFF",
+        img: makeShoeSVG('#a5d6a7','#66bb6a','#222','REEBOK'),
+        desc: "Full grain leather · Die-cut EVA · Heritage style"
+    }
+];
+
+// Stars HTML
+function stars(r) {
+    let h = '';
+    for(let i=1;i<=5;i++) {
+        if(i<=Math.floor(r)) h+='<i class="fa-solid fa-star"></i>';
+        else if(i-r<1) h+='<i class="fa-solid fa-star-half-stroke"></i>';
+        else h+='<i class="fa-regular fa-star"></i>';
+    }
+    return h;
+}
+
+// Render featured
+document.getElementById('featuredGrid').innerHTML = featured.map(p => `
+    <div class="col-md-4 col-sm-6">
+        <div class="feat-card ${p.cardClass}">
+            <div class="feat-img-wrap">
+                <span class="feat-badge">${p.badge}</span>
+                <button class="feat-wish" onclick="this.style.color='#ff4500'; this.innerHTML='<i class=\\'fa-solid fa-heart\\'></i>'">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+                <img src="${p.img}" alt="${p.name}">
+            </div>
+            <div class="feat-body">
+                <p class="feat-brand">${p.brand}</p>
+                <h3 class="feat-name">${p.name}</h3>
+                <div class="feat-rating">${stars(p.rating)}<span>(${p.reviews})</span></div>
+                <ul class="feat-features">
+                    ${p.features.map(f=>`<li><i class="fa-solid fa-circle-check"></i>${f}</li>`).join('')}
+                </ul>
+                <div class="feat-price-row">
+                    <span class="feat-price">₹${p.price.toLocaleString()}</span>
+                    <span class="feat-old">₹${p.oldPrice.toLocaleString()}</span>
+                    <span class="feat-off">${p.off}</span>
+                </div>
+                <div class="feat-btn-row">
+                    <button class="feat-btn-cart" onclick="
+                        this.innerHTML='<i class=\\'fa-solid fa-check\\'></i> Added!';
+                        this.style.opacity='0.7';
+                        setTimeout(()=>{this.innerHTML='<i class=\\'fa-solid fa-cart-plus\\'></i> Add to Cart';this.style.opacity='';},1500)
+                    "><i class="fa-solid fa-cart-plus"></i> Add to Cart</button>
+                    <a class="feat-btn-view" href="${p.link}">View</a>
+                </div>
+            </div>
+        </div>
+    </div>
+`).join('');
+
+// Render sale
+document.getElementById('saleGrid').innerHTML = sales.map(s => `
+    <div class="col-md-6">
+        <div class="sale-card ${s.cardClass}">
+            <div class="sale-img-side">
+                <img src="${s.img}" alt="${s.name}">
+            </div>
+            <div class="sale-info">
+                <h5>${s.name}</h5>
+                <p style="font-size:0.78rem;color:#777;margin-bottom:8px;">${s.desc}</p>
+                <div class="sale-prices">
+                    <span class="old">₹${s.oldPrice.toLocaleString()}</span>
+                    <span class="new">₹${s.newPrice.toLocaleString()}</span>
+                </div>
+                <span class="sale-discount-tag">${s.off}</span>
+            </div>
+        </div>
+    </div>
+`).join('');
+
+function openMenu() { document.getElementById("sideMenu").classList.add("active"); }
+function closeMenu() { document.getElementById("sideMenu").classList.remove("active"); }
+</script>
+
+<footer style="background:#111;color:#fff;padding:40px 0 20px;margin-top:60px;">
+    <div class="container">
+        <div class="row">
+
+            <div class="col-md-4 mb-4">
+                <h4 style="font-weight:800;">RapidStep 👟</h4>
+                <p style="font-size:0.9rem;color:#ccc;">
+                    Stylish, comfortable, and affordable footwear for Men, Women, and Kids.
+                </p>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <h5 style="font-weight:700;">Quick Links</h5>
+                <ul style="list-style:none;padding:0;font-size:0.9rem;">
+                    <li><a href="index.html" style="color:#ccc;text-decoration:none;">Home</a></li>
+                    <li><a href="about.html" style="color:#ccc;text-decoration:none;">About</a></li>
+                    <li><a href="products.html" style="color:#ccc;text-decoration:none;">Products</a></li>
+                    <li><a href="cart.html" style="color:#ccc;text-decoration:none;">Cart</a></li>
+                    <li><a href="login.html" style="color:#ccc;text-decoration:none;">Login</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <h5 style="font-weight:700;">Contact Us</h5>
+                <p style="font-size:0.9rem;color:#ccc;margin-bottom:6px;">
+                    <i class="fa-solid fa-location-dot"></i> Tamil Nadu, India
+                </p>
+                <p style="font-size:0.9rem;color:#ccc;margin-bottom:6px;">
+                    <i class="fa-solid fa-phone"></i> +91 98765 43210
+                </p>
+                <p style="font-size:0.9rem;color:#ccc;">
+                    <i class="fa-solid fa-envelope"></i> support@rapidstep.com
+                </p>
+
+                <div style="margin-top:10px;">
+                    <i class="fa-brands fa-facebook" style="margin-right:10px;"></i>
+                    <i class="fa-brands fa-instagram" style="margin-right:10px;"></i>
+                    <i class="fa-brands fa-twitter"></i>
+                </div>
+            </div>
+
+        </div>
+
+        <hr style="border-color:#333;">
+
+        <div style="text-align:center;font-size:0.85rem;color:#aaa;">
+            © 2026 RapidStep. All rights reserved.
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

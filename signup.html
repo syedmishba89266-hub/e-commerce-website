@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Signup - RapidStep</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* CENTER FULL PAGE */
+        body {
+            background: #111;
+            color: white;
+        }
+
+        .auth-page {
+            height: 90vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .auth-card {
+            background: #1c1c1c;
+            padding: 30px;
+            border-radius: 12px;
+            width: 350px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        .auth-input {
+            width: 100%;
+            padding: 10px 40px;
+            margin-top: 10px;
+            border-radius: 8px;
+            border: none;
+        }
+
+        .input-icon-wrap {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: gray;
+        }
+
+        .toggle-eye {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+        }
+
+        .auth-btn {
+            margin-top: 20px;
+            width: 100%;
+            padding: 10px;
+            border: none;
+            background: orange;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .auth-btn:hover {
+            background: #ff8800;
+        }
+
+        .error-msg {
+            color: red;
+            font-size: 12px;
+        }
+
+        .auth-logo {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .auth-redirect {
+            margin-top: 15px;
+        }
+
+        a {
+            color: orange;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">🚚 Free home delivery on orders worth ₹699 and above!</div>
+
+<!-- NAVBAR -->
+<nav class="navbar-top">
+    <a class="brand" href="index.html">Rapid<span>Step</span> 👟</a>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="products.html">Products</a>
+        <a href="cart.html"><i class="fa-solid fa-cart-arrow-down"></i> Cart</a>
+        <a href="login.html">Login</a>
+        <a href="signup.html" class="active">Signup</a>
+    </div>
+</nav>
+
+<!-- SIGNUP PAGE -->
+<div class="auth-page">
+
+    <div class="auth-card">
+
+        <div class="auth-logo">RapidStep 👟</div>
+        <h3>Signup</h3>
+
+        <!-- Email -->
+        <div class="input-icon-wrap">
+            <i class="fa-solid fa-envelope input-icon"></i>
+            <input type="email" id="email" placeholder="Enter email" class="auth-input">
+        </div>
+        <span class="error-msg" id="email-error"></span>
+
+        <!-- Password -->
+        <div class="input-icon-wrap">
+            <i class="fa-solid fa-lock input-icon"></i>
+            <input type="password" id="password" placeholder="Enter password" class="auth-input">
+            <i class="fa-solid fa-eye toggle-eye" onclick="togglePass('password', this)"></i>
+        </div>
+        <span class="error-msg" id="password-error"></span>
+
+        <!-- Button -->
+        <button class="auth-btn" onclick="handleLogin()">Login</button>
+
+        <!-- Redirect -->
+        <p class="auth-redirect">
+            Don't have an account? <a href="signup.html">Signup</a>
+        </p>
+
+    </div>
+
+</div>
+
+<!-- JS -->
+<script>
+function togglePass(id, icon) {
+    const input = document.getElementById(id);
+    if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.replace('fa-eye', 'fa-eye-slash');
+    } else {
+        input.type = 'password';
+        icon.classList.replace('fa-eye-slash', 'fa-eye');
+    }
+}
+
+function handleLogin() {
+    document.getElementById('email-error').textContent = '';
+    document.getElementById('password-error').textContent = '';
+
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+
+    let valid = true;
+
+    if (!email || !email.includes('@')) {
+        document.getElementById('email-error').textContent = '⚠ Enter valid email';
+        valid = false;
+    }
+
+    if (!password || password.length < 6) {
+        document.getElementById('password-error').textContent = '⚠ Password must be 6+ characters';
+        valid = false;
+    }
+
+    if (valid) {
+        alert("Login successful 🔥");
+        window.location.href = "index.html";
+    }
+}
+</script>
+
+</body>
+</html>

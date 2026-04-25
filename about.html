@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About — RapidStep</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <style>
+    body { background: #f8f8f6; font-family: sans-serif; color: #111; }
+    .pg { max-width: 800px; margin: 0 auto; padding: 3rem 1.5rem; }
+
+    .badge-pill {
+      display: inline-block; font-size: 11px; font-weight: 600;
+      letter-spacing: 0.07em; text-transform: uppercase;
+      background: #EEEDFE; color: #3C3489;
+      padding: 4px 14px; border-radius: 20px; margin-bottom: 1rem;
+    }
+    .hero {
+      background: #f1f0ec; border-radius: 16px;
+      padding: 2.5rem 2rem; margin-bottom: 1.5rem;
+      border: 1px solid #e5e5e3;
+    }
+    .hero h1 { font-size: 32px; font-weight: 600; line-height: 1.25; margin-bottom: 0.75rem; }
+    .hero p  { font-size: 15px; color: #555; line-height: 1.8; max-width: 540px; }
+
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-bottom: 1.5rem; }
+    .stat  { background: #fff; border: 1px solid #e5e5e3; border-radius: 12px; padding: 1rem; text-align: center; }
+    .stat-num { font-size: 24px; font-weight: 600; }
+    .stat-lbl { font-size: 12px; color: #888; margin-top: 4px; }
+
+    .section-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: #aaa; margin-bottom: 0.75rem; }
+
+    .story { background: #fff; border: 1px solid #e5e5e3; border-radius: 16px; padding: 1.5rem; margin-bottom: 1.5rem; }
+    .story p { font-size: 15px; color: #555; line-height: 1.85; }
+
+    .values { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 1.5rem; }
+    .val-card { background: #fff; border: 1px solid #e5e5e3; border-radius: 16px; padding: 1.25rem; }
+    .val-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; font-size: 18px; }
+    .val-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+    .val-desc  { font-size: 12px; color: #777; line-height: 1.6; }
+
+    .team { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 1.5rem; }
+    .member { background: #fff; border: 1px solid #e5e5e3; border-radius: 16px; padding: 1.25rem; text-align: center; }
+    .avatar { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; margin: 0 auto 10px; }
+    .member-name { font-size: 14px; font-weight: 600; }
+    .member-role { font-size: 12px; color: #888; margin-top: 2px; }
+
+    .cta {
+      background: #f1f0ec; border: 1px solid #e5e5e3; border-radius: 16px;
+      padding: 1.5rem 2rem; display: flex;
+      align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    }
+    .cta-text { font-size: 16px; font-weight: 600; }
+    .cta-sub  { font-size: 13px; color: #777; margin-top: 2px; }
+    .cta-btn  {
+      padding: 10px 22px; background: #111; color: #fff;
+      border: none; border-radius: 10px; font-size: 14px;
+      font-weight: 600; cursor: pointer; text-decoration: none;
+    }
+    .cta-btn:hover { opacity: 0.85; }
+  </style>
+</head>
+<body>
+<!-- TOPBAR -->
+<div class="topbar">🚚 Free home delivery on orders worth ₹699 and above!</div>
+
+<!-- NAVBAR -->
+<nav class="navbar-top">
+    <a class="brand" href="index.html">Rapid<span>Step</span> 👟</a>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html" class="active">About</a>
+        <a href="products.html">Products</a>
+        <a href="cart.html"><i class="fa-solid fa-cart-arrow-down"></i> Cart</a>
+        <a href="login.html">Login</a>
+        <a href="signup.html">Signup</a>
+    </div>
+</nav>
+
+<div class="pg">
+
+  <!-- Hero -->
+  <div class="hero">
+    <span class="badge-pill">About us</span>
+    <h1>Built for every step<br>you take</h1>
+    <p>RapidStep was born from a simple belief — footwear should feel as good as it looks. We design shoes that move with you, from morning runs to late-night streets.</p>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat"><div class="stat-num">2018</div><div class="stat-lbl">Founded</div></div>
+    <div class="stat"><div class="stat-num">50k+</div><div class="stat-lbl">Happy customers</div></div>
+    <div class="stat"><div class="stat-num">120+</div><div class="stat-lbl">Styles available</div></div>
+    <div class="stat"><div class="stat-num">18</div><div class="stat-lbl">Cities delivered</div></div>
+  </div>
+
+  <!-- Story -->
+  <p class="section-label">Our story</p>
+  <div class="story">
+    <p>It started in a small garage in Chennai in 2018. Our founders — two sneaker-obsessed designers — were tired of choosing between style and comfort. They set out to change that. Six years later, RapidStep ships to 18 cities across India, with every pair still crafted with that same obsessive attention to fit, feel, and finish.</p>
+  </div>
+
+  <!-- Values -->
+  <p class="section-label">What we stand for</p>
+  <div class="values">
+    <div class="val-card">
+      <div class="val-icon" style="background:#EEEDFE;">⭐</div>
+      <div class="val-title">Crafted quality</div>
+      <div class="val-desc">Every sole, stitch, and lace is held to a standard we'd wear ourselves.</div>
+    </div>
+    <div class="val-card">
+      <div class="val-icon" style="background:#E1F5EE;">✅</div>
+      <div class="val-title">Comfort first</div>
+      <div class="val-desc">Ergonomic design and memory foam insoles — because feet deserve care.</div>
+    </div>
+    <div class="val-card">
+      <div class="val-icon" style="background:#FAECE7;">🎨</div>
+      <div class="val-title">Bold style</div>
+      <div class="val-desc">Designs that turn heads — whether you're on the track or the street.</div>
+    </div>
+    <div class="val-card">
+      <div class="val-icon" style="background:#EAF3DE;">🌱</div>
+      <div class="val-title">Sustainable steps</div>
+      <div class="val-desc">Recycled materials and low-waste packaging — good for you, good for earth.</div>
+    </div>
+  </div>
+
+  <!-- Team -->
+  <p class="section-label">The team</p>
+  <div class="team">
+    <div class="member">
+      <div class="avatar" style="background:#EEEDFE;color:#534AB7;">AK</div>
+      <div class="member-name">Arjun Kumar</div>
+      <div class="member-role">Co-founder & CEO</div>
+    </div>
+    <div class="member">
+      <div class="avatar" style="background:#E1F5EE;color:#0F6E56;">PS</div>
+      <div class="member-name">Priya Sharma</div>
+      <div class="member-role">Co-founder & Design lead</div>
+    </div>
+    <div class="member">
+      <div class="avatar" style="background:#FAECE7;color:#993C1D;">RV</div>
+      <div class="member-name">Rohan Verma</div>
+      <div class="member-role">Head of product</div>
+    </div>
+    <div class="member">
+      <div class="avatar" style="background:#EAF3DE;color:#3B6D11;">SK</div>
+      <div class="member-name">Sneha Krishnan</div>
+      <div class="member-role">Marketing director</div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta">
+    <div>
+      <div class="cta-text">Ready to find your perfect pair?</div>
+      <div class="cta-sub">Over 120 styles, free delivery on orders above ₹999.</div>
+    </div>
+    <a href="shop.html" class="cta-btn">Shop now</a>
+  </div>
+
+</div>
+</body>
+</html>
